@@ -708,3 +708,8 @@ body > #impulsinhoAvisosPainel{position:fixed;inset:auto 12px 90px auto;z-index:
 #impulsinhoAvisosPainel[hidden]{display:none!important}
 
 @media print{#r2d10,#impulsinho-root,#impulsinhoAvisosPainel,#toast{display:none!important;visibility:hidden!important}}
+
+.impulso-notice-card{display:flex;align-items:flex-start;gap:4px;border:1px solid var(--border,#aaa);border-radius:9px;background:var(--surface-2,rgba(127,127,127,.08));padding-right:5px}
+.impulso-notice-card .impulso-notice-item{flex:1;min-width:0;border:0;background:transparent}
+.impulso-notice-read{flex:0 0 44px;min-height:44px;margin-top:5px;border:1px solid var(--border,#aaa);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:1.2rem;cursor:pointer}
+.impulso-notice-read:hover{background:rgba(127,127,127,.15)}

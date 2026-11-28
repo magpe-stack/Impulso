@@ -242,7 +242,7 @@ function renderNoticePopover(){
  const items=unreadNotices();pop.hidden=!noticesOpen;
  if(!noticesOpen)return;
  const markup='<div class="impulso-notice-heading"><strong>Novidades do Impulso</strong><button type="button" id="closeNoticePopover" aria-label="Fechar novidades">×</button></div>'+
- (items.length?'<div class="impulso-notice-list">'+items.map(item=>`<button type="button" class="impulso-notice-item" data-notice-id="${esc(item.id)}" data-notice-project="${esc(item.projectId||'')}"><span aria-hidden="true">${esc(item.icon||'🔔')}</span><span><strong>${esc(item.title)}</strong><small>${esc(item.detail)}</small><small>Projeto: ${esc(item.projectName||state.projects.find(p=>p.id===item.projectId)?.name||'Geral')} · Abrir ${esc(item.page==='altar'?'Elixires':item.page==='codex'?'Codex':item.page==='insignias'?'Insígnias':item.page==='cerimonias'?'Cerimônias':item.page==='armazenamento'?'Armazenamento':item.page==='habitos'?'Hábitos':item.page==='radar'?'Motor':item.page==='configuracao'?'Configurações':item.page==='projetos'?'Projetos':'Início')}</small></span></button>`).join('')+'</div>':'<p class="impulso-notice-empty">Nenhuma novidade pendente.</p>')+
+ (items.length?'<div class="impulso-notice-list">'+items.map(item=>`<div class="impulso-notice-card"><button type="button" class="impulso-notice-item" data-notice-id="${esc(item.id)}" data-notice-project="${esc(item.projectId||'')}"><span aria-hidden="true">${esc(item.icon||'🔔')}</span><span><strong>${esc(item.title)}</strong><small>${esc(item.detail)}</small><small>Projeto: ${esc(item.projectName||state.projects.find(p=>p.id===item.projectId)?.name||'Geral')} · Abrir ${esc(item.page==='altar'?'Elixires':item.page==='codex'?'Codex':item.page==='insignias'?'Insígnias':item.page==='cerimonias'?'Cerimônias':item.page==='armazenamento'?'Armazenamento':item.page==='habitos'?'Hábitos':item.page==='radar'?'Motor':item.page==='configuracao'?'Configurações':item.page==='projetos'?'Projetos':'Início')}</small></span></button><button type="button" class="impulso-notice-read" data-notice-id="${esc(item.id)}" data-notice-project="${esc(item.projectId||'')}" aria-label="Marcar como lido: ${esc(item.title)}" title="Marcar como lido">👍</button></div>`).join('')+'</div>':'<p class="impulso-notice-empty">Nenhuma novidade pendente.</p>')+
  '';
  if(markup!==noticeMarkup){pop.innerHTML=markup;noticeMarkup=markup;}
 }
@@ -294,6 +294,13 @@ function openIndividualNotice(projectId,itemId){
   }
   if(state.active!==previousActive&&!save())throw new Error('Projeto não gravado');
  }catch(error){state.active=previousActive;page=previousPage;try{render()}catch{}toast('Não foi possível abrir o destino. O aviso foi mantido.');return false;}
+ if(!markNoticeRead(pid,item.id))return false;
+ if(orphan){toast('Projeto não disponível. Aviso removido.');}else{toggleNotices(false);updateBadges();}return true;
+}
+function markNoticeRead(projectId,itemId){
+ const pid=String(projectId||'');
+ const item=unreadNotices().find(x=>String(x.projectId||'')===pid&&String(x.id)===String(itemId));
+ if(!item)return false;
  const extraIndex=badgeData.extra.findIndex(x=>String(x.id)===String(item.id)&&String(x.projectId||'')===pid);
  const entry=badgeData.projects[pid];
  const oldExtra=badgeData.extra,oldRead=entry?.read,oldExtraRead=badgeData.extraRead;
@@ -301,7 +308,7 @@ function openIndividualNotice(projectId,itemId){
  else if(entry)entry.read=[...new Set([...(entry.read||[]),item.id])];
  else return false;
  try{localStorage.setItem(BADGE_KEY,JSON.stringify(badgeData))}catch{badgeData.extra=oldExtra;badgeData.extraRead=oldExtraRead;if(entry)entry.read=oldRead;toast('Não foi possível gravar a leitura. O aviso foi mantido.');return false;}
- if(orphan){updateBadges();toast('Projeto não disponível. Aviso removido.');}else{toggleNotices(false);updateBadges();}return true;
+ updateBadges();return true;
 }
 function setBadgeEnabled(enabled){badgeData.enabled=Boolean(enabled);persistBadgeData();if(!enabled){noticesOpen=false;renderNoticePopover()}updateBadges()}
 function toggleNotices(force){noticesOpen=typeof force==='boolean'?force:!noticesOpen;renderNoticePopover();document.getElementById('impulsoBadgeIndicator')?.setAttribute('aria-expanded',String(noticesOpen));}
@@ -1182,7 +1189,7 @@ function printReport(projectsOnly=false,selectedDay=null){
 function about(){
  show(`<div class="about-content"><h2>Sobre o Impulso</h2>
  <p><strong>Impulso — Motor de Produtividade Pessoal</strong></p>
- <p><strong>Versão: 166</strong></p>
+ <p><strong>Versão: 167</strong></p>
  <p>Aplicativo web progressivo (PWA) para organizar projetos independentes, registrar dedicação e transformar esforço em progresso mensurável. A jornada de 10.000 horas é uma referência motivacional, não uma certificação de maestria.</p>
  <h3>Organização e execução</h3><ul>
  <li><strong>Projetos e Dashboard:</strong> objetivos independentes, indicadores, sequência, mapa de atividade de 365 dias e atalhos.</li>
@@ -1423,7 +1430,7 @@ const noticePopover=noticePanel;
 let noticeHoverClose;
 noticeTrigger?.addEventListener('click',()=>toggleNotices());
 noticePopover.addEventListener('cancel',e=>{e.preventDefault();toggleNotices(false)});
-noticePopover.addEventListener('click',e=>{if(e.target.closest('#closeNoticePopover')){toggleNotices(false);document.querySelector('.impulsinho-perguntas-toggle')?.focus();return}const item=e.target.closest('[data-notice-id]');if(!item)return;const pid=item.dataset.noticeProject,id=item.dataset.noticeId;e.preventDefault();e.stopPropagation();window.ImpulsinhoNovidades.abrir(pid,id)});
+noticePopover.addEventListener('click',e=>{if(e.target.closest('#closeNoticePopover')){toggleNotices(false);document.querySelector('.impulsinho-perguntas-toggle')?.focus();return}const item=e.target.closest('[data-notice-id]');if(!item)return;const pid=item.dataset.noticeProject,id=item.dataset.noticeId;e.preventDefault();e.stopPropagation();if(item.classList.contains('impulso-notice-read')){const buttons=[...noticePopover.querySelectorAll('.impulso-notice-read')],index=buttons.indexOf(item);if(markNoticeRead(pid,id)){const remaining=noticePopover.querySelectorAll('.impulso-notice-read');(remaining[Math.min(index,remaining.length-1)]||noticePopover.querySelector('#closeNoticePopover'))?.focus();}}else window.ImpulsinhoNovidades.abrir(pid,id)});
 noticePopover.addEventListener('click',e=>{if(e.target===noticePopover){const r=noticePopover.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)toggleNotices(false)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&noticesOpen){toggleNotices(false);document.querySelector('.impulsinho-perguntas-toggle')?.focus()}});
 refreshFileNotice();

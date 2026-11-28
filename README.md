@@ -608,6 +608,7 @@ Em **Configurações → Controles do R2D10**, ative ou desative os lembretes di
 O contador sobre o Impulsinho indica novidades pendentes. Clique nele ou abra o menu do personagem e escolha **Ver Avisos**. O painel Novidades do Impulso não bloqueia o restante da interface.
 
 - Clique em um cartão para abrir o projeto e a página associados. Após a navegação bem-sucedida, somente aquele aviso é removido e o contador diminui.
+- Clique no joinha (👍) de um cartão para marcar somente aquele aviso como lido, sem abrir outra página. O contador diminui e o painel permanece aberto.
 - Abrir ou fechar o painel, ou visitar uma página por outro caminho, não marca todos os avisos como lidos.
 - Se o projeto foi excluído, clicar no aviso remove a pendência individual e informa que o projeto não está disponível. Avisos gerais podem abrir destinos sem projeto específico; alguns destinos exigem um projeto ativo.
 - Se a navegação ou a gravação da leitura falhar, o aviso permanece pendente.
