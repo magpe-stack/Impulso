@@ -13,7 +13,7 @@ export const cenas = Object.freeze(Object.fromEntries(Object.entries({
  meta_proxima:['esperanca','Você está perto da meta!',1],
  entrada_manual_aberta:['atencao','Registre sua atividade.',1],
  alerta_backup:['atencao','Faça um backup para evitar perda de dados.',3,'backup'],
- alerta_elixir:['atencao','Conclua um hábito para liberar o cofre, quando disponível.',2,'elixir']
+ alerta_elixir:['atencao','Conclua um Hábito ou Foco para liberar o cofre, quando disponível.',2,'elixir']
 }).map(([k,v])=>[k,Object.freeze(v)])));
 export function criarCoordenador({motor, expressao, balao, alertaPermitido=()=>false, agora=()=>performance.now(), intervalo=8000, duracao=1800}={}) {
  if(!motor?.mostrar || !motor?.limpar || typeof expressao!=='function' || typeof balao!=='function') throw new TypeError('Adaptadores obrigatórios');

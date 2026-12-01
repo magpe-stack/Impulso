@@ -160,7 +160,7 @@ function isBusy(){return testeCorporalAtivo||!!window.ImpulsinhoAtividade?.()||b
 const FALAS={
  projeto:["Estou acompanhando o projeto {nome}.","Projeto {nome} aberto. Pronto para conferir seu progresso!","Vamos cuidar do progresso de {nome} com atenção."],
  backup:["Há alterações ainda não confirmadas no arquivo externo. Que tal atualizar o Backup Geral?","Seu Backup Geral precisa de atenção: existem mudanças pendentes.","Uma dica de segurança: confirme o Backup Geral antes de encerrar o trabalho."],
- elixir:["Os Elixires são liberados com hábitos concluídos. Que tal conferir a coleção?","Uma vitória na Arena pode render um Elixir. Confira os hábitos disponíveis.","Lembre-se dos hábitos: eles ajudam a abrir os cofres de Elixires."],
+ elixir:["Os Elixires são liberados com Hábitos ou sessões de Foco concluídas. Que tal conferir a coleção?","Uma vitória na Arena pode render um Elixir. Confira os hábitos ou planeje uma sessão de Foco.","Hábitos e sessões de Foco ajudam a abrir os cofres de Elixires."],
  conquista:["Mais um marco registrado! Vamos comemorar?","Uma conquista merece reconhecimento. Excelente progresso!","A Arena tem novidades para você. Vamos conferir?"],
  atalhos:["Uma dica: consulte os atalhos de teclado do Impulso para navegar mais rápido.","Você sabia que o Impulso tem atalhos de teclado? Veja a seção de atalhos no Manual.","Dica rápida: os atalhos de teclado estão documentados no Manual do Impulso."],
  geral:["Estou por aqui quando quiser consultar seu projeto.","Pode me perguntar sobre as estatísticas reais do projeto.","Os dados do seu projeto ficam no dispositivo. Cuide dos backups!"]

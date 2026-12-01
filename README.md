@@ -42,7 +42,7 @@ O **Impulso** é um aplicativo web progressivo (PWA) de produtividade pessoal. N
 - [8. Vitórias: Arena, Codex, Elixires, Insígnias, Cerimônias e Visão](#8-vitorias-arena-codex-elixires-insignias-cerimonias-e-visao)
   - [Arena — 200 Chefões](#arena-200-chefoes)
   - [Codex — bestiário da jornada](#codex-bestiario-da-jornada)
-  - [Elixires — recompensas por trabalho e hábito](#elixires-recompensas-por-trabalho-e-habito)
+  - [Elixires — recompensas por trabalho, hábito e foco](#elixires-recompensas-por-trabalho-habito-e-foco)
   - [Insígnias — títulos e medalhas](#insignias-titulos-e-medalhas)
   - [Cerimônias — marcos narrativos](#cerimonias-marcos-narrativos)
   - [Visão — acompanhar a revelação do foguete](#visao-acompanhar-a-revelacao-do-foguete)
@@ -342,15 +342,17 @@ A **Arena** transforma a trajetória de 10.000 horas em **200 batalhas progressi
 
 O **Codex** apresenta os Chefões, seus nomes, descrições e informações associadas. É uma área de consulta narrativa: ajuda a dar significado à progressão, mas não altera os registros de tempo.
 
-<a id="elixires-recompensas-por-trabalho-e-habito" name="elixires-recompensas-por-trabalho-e-habito"></a>
-### Elixires — recompensas por trabalho e hábito
+<a id="elixires-recompensas-por-trabalho-habito-e-foco" name="elixires-recompensas-por-trabalho-habito-e-foco"></a>
+### Elixires — recompensas por trabalho, hábito e foco
 
 Existem **200 Elixires colecionáveis**, vinculados aos Chefões. O processo tem duas condições:
 
 1. Acumular trabalho suficiente para **derrotar um Chefão**.
-2. **Concluir um hábito depois da vitória**, abrindo um cofre elegível.
+2. **Concluir um hábito ou uma sessão de Foco depois da vitória**, abrindo um cofre elegível.
 
-Cada hábito concluído libera **no máximo um Elixir**; vencer um Chefão não abre automaticamente seu cofre. Conclusões anteriores à vitória não são reaproveitadas para cofres futuros. Se o registro que sustentava a recompensa for excluído, ela pode ser revogada. As frases dos Elixires podem ser copiadas ou compartilhadas quando o navegador permitir.
+Cada hábito ou sessão de Foco concluída libera **no máximo um Elixir**; vencer um Chefão não abre automaticamente seu cofre. Conclusões anteriores à vitória não são reaproveitadas para cofres futuros. Se o registro que sustentava a recompensa for excluído, ela pode ser revogada. As frases dos Elixires podem ser copiadas ou compartilhadas quando o navegador permitir.
+
+Uma sessão de Foco libera a recompensa ao salvar sua avaliação, independentemente de o objetivo ter sido alcançado integralmente, parcialmente ou não. Iniciar, pausar, retomar ou descartar a sessão não libera Elixir. Sem cofre previamente disponível, não há recompensa acumulada para o futuro.
 
 **Não confunda:** os hábitos equipados, por vezes chamados de Elixires Ativos, não são as mesmas coisas que os Elixires colecionáveis.
 
@@ -843,7 +845,7 @@ Após publicar ou atualizar o aplicativo, recomenda-se testar:
 **Backup Geral:** cópia de segurança que reúne todos os projetos e preferências portáveis.  
 **Chefão:** desafio simbólico superado pelo tempo registrado.  
 **Codex:** coleção de informações dos Chefões.  
-**Elixir:** recompensa colecionável associada à vitória e à conclusão posterior de um hábito.  
+**Elixir:** recompensa colecionável associada à vitória e à conclusão posterior de um hábito ou sessão de Foco.  
 **Giro:** 360 graus, equivalentes a uma hora de trabalho.  
 **Ignição:** apresentação visual de abertura ou reprodução do Motor, conforme o contexto.  
 **Insígnia:** título ou medalha obtido por critérios de progresso.  
